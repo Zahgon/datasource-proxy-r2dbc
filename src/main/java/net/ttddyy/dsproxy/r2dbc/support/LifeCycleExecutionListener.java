@@ -9,7 +9,6 @@ import net.ttddyy.dsproxy.r2dbc.core.ExecutionType;
 import net.ttddyy.dsproxy.r2dbc.core.MethodExecutionInfo;
 import net.ttddyy.dsproxy.r2dbc.core.ProxyExecutionListener;
 import net.ttddyy.dsproxy.r2dbc.core.QueryExecutionInfo;
-
 import java.lang.reflect.Method;
 
 /**
@@ -23,7 +22,7 @@ public class LifeCycleExecutionListener implements ProxyExecutionListener {
     private LifeCycleListener delegate;
 
     public static LifeCycleExecutionListener of(LifeCycleListener lifeCycleListener) {
-        return new LifeCycleExecutionListener(lifeCycleListener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public LifeCycleExecutionListener(LifeCycleListener delegate) {
@@ -32,22 +31,18 @@ public class LifeCycleExecutionListener implements ProxyExecutionListener {
 
     @Override
     public void beforeMethod(MethodExecutionInfo executionInfo) {
-        this.delegate.beforeMethod(executionInfo);
-        methodCallback(executionInfo, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterMethod(MethodExecutionInfo executionInfo) {
-        methodCallback(executionInfo, false);
-        this.delegate.afterMethod(executionInfo);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void methodCallback(MethodExecutionInfo executionInfo, boolean isBefore) {
         Method method = executionInfo.getMethod();
         String methodName = method.getName();
         Class<?> methodDeclaringClass = method.getDeclaringClass();
-
-
         if (ConnectionFactory.class.equals(methodDeclaringClass)) {
             // ConnectionFactory methods
             if ("create".equals(methodName)) {
@@ -183,24 +178,20 @@ public class LifeCycleExecutionListener implements ProxyExecutionListener {
                 }
             }
         }
-
     }
 
     @Override
     public void beforeQuery(QueryExecutionInfo execInfo) {
-        this.delegate.beforeQuery(execInfo);
-        queryCallback(execInfo, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterQuery(QueryExecutionInfo execInfo) {
-        queryCallback(execInfo, false);
-        this.delegate.afterQuery(execInfo);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void queryCallback(QueryExecutionInfo execInfo, boolean isBefore) {
         ExecutionType executionType = execInfo.getType();
-
         if (executionType == ExecutionType.BATCH) {
             if (isBefore) {
                 this.delegate.beforeExecuteOnBatch(execInfo);
@@ -218,6 +209,6 @@ public class LifeCycleExecutionListener implements ProxyExecutionListener {
 
     @Override
     public void eachQueryResult(QueryExecutionInfo execInfo) {
-        this.delegate.onEachQueryResult(execInfo);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

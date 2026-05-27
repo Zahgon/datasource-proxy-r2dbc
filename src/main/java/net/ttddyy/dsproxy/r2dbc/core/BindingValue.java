@@ -11,7 +11,8 @@ public interface BindingValue {
 
     class NullBindingValue implements BindingValue {
 
-        private Class<?> type;  // type of null
+        // type of null
+        private Class<?> type;
 
         public NullBindingValue(Class<?> type) {
             this.type = type;
@@ -19,11 +20,11 @@ public interface BindingValue {
 
         @Override
         public Object getValue() {
-            return null;  // value is always null
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Class<?> getType() {
-            return type;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -37,9 +38,7 @@ public interface BindingValue {
 
         @Override
         public Object getValue() {
-            return this.value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

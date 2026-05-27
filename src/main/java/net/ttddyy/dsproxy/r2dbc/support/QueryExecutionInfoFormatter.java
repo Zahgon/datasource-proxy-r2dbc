@@ -7,13 +7,11 @@ import net.ttddyy.dsproxy.r2dbc.core.ConnectionInfo;
 import net.ttddyy.dsproxy.r2dbc.core.ExecutionType;
 import net.ttddyy.dsproxy.r2dbc.core.QueryExecutionInfo;
 import net.ttddyy.dsproxy.r2dbc.core.QueryInfo;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.SortedSet;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
-
 import static java.util.stream.Collectors.joining;
 
 /**
@@ -104,15 +102,11 @@ public class QueryExecutionInfoFormatter implements Function<QueryExecutionInfo,
      */
     private BiConsumer<QueryExecutionInfo, StringBuilder> onQuery = (executionInfo, sb) -> {
         sb.append("Query:[");
-
         List<QueryInfo> queries = executionInfo.getQueries();
         if (!queries.isEmpty()) {
-            String s = queries.stream()
-                    .map(QueryInfo::getQuery)
-                    .collect(joining("\",\"", "\"", "\""));
+            String s = queries.stream().map(QueryInfo::getQuery).collect(joining("\",\"", "\"", "\""));
             sb.append(s);
         }
-
         sb.append("]");
     };
 
@@ -136,15 +130,11 @@ public class QueryExecutionInfoFormatter implements Function<QueryExecutionInfo,
      * generate comma separated values. "val1,val2,val3"
      */
     public BiConsumer<SortedSet<Binding>, StringBuilder> onIndexBindings = (indexBindings, sb) -> {
-        String s = indexBindings.stream()
-                .map(Binding::getBindingValue)
-                .map(bindingValue -> {
-                    StringBuilder sbuilder = new StringBuilder();
-                    this.onBindingValue.accept(bindingValue, sbuilder);
-                    return sbuilder.toString();
-                })
-                .collect(joining(","));
-
+        String s = indexBindings.stream().map(Binding::getBindingValue).map(bindingValue -> {
+            StringBuilder sbuilder = new StringBuilder();
+            this.onBindingValue.accept(bindingValue, sbuilder);
+            return sbuilder.toString();
+        }).collect(joining(","));
         sb.append(s);
     };
 
@@ -154,15 +144,13 @@ public class QueryExecutionInfoFormatter implements Function<QueryExecutionInfo,
      * Generate comma separated key-values pair string. "key1=val1,key2=val2,key3=val3"
      */
     public BiConsumer<SortedSet<Binding>, StringBuilder> onIdentifierBindings = (identifierBindings, sb) -> {
-        String s = identifierBindings.stream()
-                .map(binding -> {
-                    StringBuilder sbuilder = new StringBuilder();
-                    sbuilder.append(binding.getKey());
-                    sbuilder.append("=");
-                    this.onBindingValue.accept(binding.getBindingValue(), sbuilder);
-                    return sbuilder.toString();
-                })
-                .collect(joining(","));
+        String s = identifierBindings.stream().map(binding -> {
+            StringBuilder sbuilder = new StringBuilder();
+            sbuilder.append(binding.getKey());
+            sbuilder.append("=");
+            this.onBindingValue.accept(binding.getBindingValue(), sbuilder);
+            return sbuilder.toString();
+        }).collect(joining(","));
         sb.append(s);
     };
 
@@ -171,31 +159,22 @@ public class QueryExecutionInfoFormatter implements Function<QueryExecutionInfo,
      */
     public BiConsumer<QueryExecutionInfo, StringBuilder> onBindings = (executionInfo, sb) -> {
         sb.append("Bindings:[");
-
         List<QueryInfo> queries = executionInfo.getQueries();
         if (!queries.isEmpty()) {
-            String s = queries.stream()
-                    .map(QueryInfo::getBindingsList)
-                    .filter(bindings -> !bindings.isEmpty())
-                    .map(bindings -> bindings.stream()
-                            .map(binds -> {
-                                StringBuilder sbForBindings = new StringBuilder();
-                                SortedSet<Binding> indexBindings = binds.getIndexBindings();
-                                if (!indexBindings.isEmpty()) {
-                                    this.onIndexBindings.accept(indexBindings, sbForBindings);
-                                }
-
-                                SortedSet<Binding> identifierBindings = binds.getIdentifierBindings();
-                                if (!identifierBindings.isEmpty()) {
-                                    this.onIdentifierBindings.accept(identifierBindings, sbForBindings);
-                                }
-                                return sbForBindings.toString();
-                            })
-                            .collect(joining("),(", "(", ")")))
-                    .collect(joining(","));
+            String s = queries.stream().map(QueryInfo::getBindingsList).filter(bindings -> !bindings.isEmpty()).map(bindings -> bindings.stream().map(binds -> {
+                StringBuilder sbForBindings = new StringBuilder();
+                SortedSet<Binding> indexBindings = binds.getIndexBindings();
+                if (!indexBindings.isEmpty()) {
+                    this.onIndexBindings.accept(indexBindings, sbForBindings);
+                }
+                SortedSet<Binding> identifierBindings = binds.getIdentifierBindings();
+                if (!identifierBindings.isEmpty()) {
+                    this.onIdentifierBindings.accept(identifierBindings, sbForBindings);
+                }
+                return sbForBindings.toString();
+            }).collect(joining("),(", "(", ")"))).collect(joining(","));
             sb.append(s);
         }
-
         sb.append("]");
     };
 
@@ -207,201 +186,136 @@ public class QueryExecutionInfoFormatter implements Function<QueryExecutionInfo,
 
     private List<BiConsumer<QueryExecutionInfo, StringBuilder>> consumers = new ArrayList<>();
 
-
     public static QueryExecutionInfoFormatter showAll() {
-        QueryExecutionInfoFormatter formatter = new QueryExecutionInfoFormatter();
-        formatter.addConsumer(formatter.onThread);
-        formatter.addConsumer(formatter.onConnection);
-        formatter.addConsumer(formatter.onTransactionInfo);
-        formatter.addConsumer(formatter.onSuccess);
-        formatter.addConsumer(formatter.onTime);
-        formatter.addConsumer(formatter.onType);
-        formatter.addConsumer(formatter.onBatchSize);
-        formatter.addConsumer(formatter.onBindingsSize);
-        formatter.addConsumer(formatter.onQuery);
-        formatter.addConsumer(formatter.onBindings);
-        return formatter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter addConsumer(BiConsumer<QueryExecutionInfo, StringBuilder> consumer) {
-        this.consumers.add(consumer);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String format(QueryExecutionInfo executionInfo) {
-
-        StringBuilder sb = new StringBuilder();
-
-        consumers.forEach(consumer -> {
-            consumer.accept(executionInfo, sb);
-
-            // if it is for new line, skip adding delimiter
-            if (consumer != this.newLine) {
-                sb.append(this.delimiter);
-            }
-        });
-
-        chompIfEndWith(sb, this.delimiter);
-
-        return sb.toString();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String apply(QueryExecutionInfo executionInfo) {
-        return format(executionInfo);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void chompIfEndWith(StringBuilder sb, String s) {
-        if (sb.length() < s.length()) {
-            return;
-        }
-        final int startIndex = sb.length() - s.length();
-        if (sb.substring(startIndex, sb.length()).equals(s)) {
-            sb.delete(startIndex, sb.length());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter delimiter(String delimiter) {
-        this.delimiter = delimiter;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public QueryExecutionInfoFormatter showThread() {
-        this.consumers.add(this.onThread);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showThread(BiConsumer<QueryExecutionInfo, StringBuilder> consumer) {
-        this.onThread = consumer;
-        return showThread();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showConnection() {
-        this.consumers.add(this.onConnection);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showConnection(BiConsumer<QueryExecutionInfo, StringBuilder> consumer) {
-        this.onConnection = consumer;
-        return showConnection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showTransaction() {
-        this.consumers.add(this.onTransactionInfo);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showTransaction(BiConsumer<QueryExecutionInfo, StringBuilder> consumer) {
-        this.onTransactionInfo = consumer;
-        return showTransaction();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showSuccess() {
-        this.consumers.add(this.onSuccess);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showSuccess(BiConsumer<QueryExecutionInfo, StringBuilder> consumer) {
-        this.onSuccess = consumer;
-        return showSuccess();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showTime() {
-        this.consumers.add(this.onTime);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showTime(BiConsumer<QueryExecutionInfo, StringBuilder> consumer) {
-        this.onTime = consumer;
-        return showTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showType() {
-        this.consumers.add(this.onType);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showType(BiConsumer<QueryExecutionInfo, StringBuilder> consumer) {
-        this.onType = consumer;
-        return showType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public QueryExecutionInfoFormatter showBatchSize() {
-        this.consumers.add(this.onBatchSize);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showBatchSize(BiConsumer<QueryExecutionInfo, StringBuilder> consumer) {
-        this.onBatchSize = consumer;
-        return showBatchSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showBindingsSize() {
-        this.consumers.add(this.onBindingsSize);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showBindingsSize(BiConsumer<QueryExecutionInfo, StringBuilder> consumer) {
-        this.onBindingsSize = consumer;
-        return showBindingsSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public QueryExecutionInfoFormatter showQuery() {
-        this.consumers.add(this.onQuery);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showQuery(BiConsumer<QueryExecutionInfo, StringBuilder> consumer) {
-        this.onQuery = consumer;
-        return showQuery();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public QueryExecutionInfoFormatter showBindings() {
-        this.consumers.add(this.onBindings);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryExecutionInfoFormatter showBindings(BiConsumer<QueryExecutionInfo, StringBuilder> consumer) {
-        this.onBindings = consumer;
-        return showBindings();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Change the line
      */
     public QueryExecutionInfoFormatter newLine() {
-        this.consumers.add(this.newLine);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Set a consumer for converting {@link BindingValue}.
      */
     public QueryExecutionInfoFormatter bindingValue(BiConsumer<BindingValue, StringBuilder> onBindingValue) {
-        this.onBindingValue = onBindingValue;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Set a consumer for converting {@link SortedSet} of {@link Binding} constructed by bind-by-index.
      */
     public QueryExecutionInfoFormatter indexBindings(BiConsumer<SortedSet<Binding>, StringBuilder> onIndexBindings) {
-        this.onIndexBindings = onIndexBindings;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Set a consumer for converting {@link SortedSet} of {@link Binding} constructed by bind-by-identifier.
      */
     public QueryExecutionInfoFormatter identifierBindings(BiConsumer<SortedSet<Binding>, StringBuilder> onIdentifierBindings) {
-        this.onIdentifierBindings = onIdentifierBindings;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

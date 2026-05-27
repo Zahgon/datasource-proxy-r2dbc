@@ -1,7 +1,6 @@
 package net.ttddyy.dsproxy.r2dbc.core;
 
 import io.r2dbc.spi.Result;
-
 import java.lang.reflect.Method;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -17,21 +16,37 @@ import java.util.Map;
 public class QueryExecutionInfo {
 
     private ConnectionInfo connectionInfo;
+
     private Method method;
+
     private Object[] methodArgs;
+
     private Throwable throwable;
+
     private boolean isSuccess;
-    private int batchSize;  // num of Batch#add
+
+    // num of Batch#add
+    private int batchSize;
 
     private ExecutionType type;
-    private int bindingsSize;  // num of Statement#add
+
+    // num of Statement#add
+    private int bindingsSize;
+
     private Duration executeDuration = Duration.ZERO;
+
     private String threadName = "";
+
     private long threadId;
+
     private ProxyEventType proxyEventType;
+
     private int currentResultCount;
+
     private Object currentMappedResult;
+
     private List<QueryInfo> queries = new ArrayList<>();
+
     private Map<String, Object> customValues = new HashMap<>();
 
     /**
@@ -43,39 +58,39 @@ public class QueryExecutionInfo {
      * @param value value
      */
     public void addCustomValue(String key, Object value) {
-        this.customValues.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T getCustomValue(String key, Class<T> type) {
-        return type.cast(this.customValues.get(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Method getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMethod(Method method) {
-        this.method = method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object[] getMethodArgs() {
-        return methodArgs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMethodArgs(Object[] methodArgs) {
-        this.methodArgs = methodArgs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionInfo getConnectionInfo() {
-        return this.connectionInfo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConnectionInfo(ConnectionInfo connectionInfo) {
-        this.connectionInfo = connectionInfo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Throwable getThrowable() {
-        return throwable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,7 +100,7 @@ public class QueryExecutionInfo {
      * @param throwable an error thrown while executing a query
      */
     public void setThrowable(Throwable throwable) {
-        this.throwable = throwable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,19 +110,19 @@ public class QueryExecutionInfo {
      * @return true when query has successfully executed
      */
     public boolean isSuccess() {
-        return isSuccess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSuccess(boolean isSuccess) {
-        this.isSuccess = isSuccess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getBatchSize() {
-        return batchSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBatchSize(int batchSize) {
-        this.batchSize = batchSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,27 +131,27 @@ public class QueryExecutionInfo {
      * @return list of queries. This will NOT return null.
      */
     public List<QueryInfo> getQueries() {
-        return this.queries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setQueries(List<QueryInfo> queries) {
-        this.queries = queries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(ExecutionType type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getBindingsSize() {
-        return bindingsSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBindingsSize(int bindingsSize) {
-        this.bindingsSize = bindingsSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,35 +160,35 @@ public class QueryExecutionInfo {
      * @return query execution duration
      */
     public Duration getExecuteDuration() {
-        return executeDuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecuteDuration(Duration executeDuration) {
-        this.executeDuration = executeDuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getThreadName() {
-        return threadName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setThreadName(String threadName) {
-        this.threadName = threadName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getThreadId() {
-        return threadId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setThreadId(long threadId) {
-        this.threadId = threadId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProxyEventType getProxyEventType() {
-        return proxyEventType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProxyEventType(ProxyEventType proxyEventType) {
-        this.proxyEventType = proxyEventType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,11 +205,11 @@ public class QueryExecutionInfo {
      * @return Nth number of query result
      */
     public int getCurrentResultCount() {
-        return currentResultCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCurrentResultCount(int currentResultCount) {
-        this.currentResultCount = currentResultCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,10 +221,10 @@ public class QueryExecutionInfo {
      * @return
      */
     public Object getCurrentMappedResult() {
-        return currentMappedResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCurrentMappedResult(Object currentResult) {
-        this.currentMappedResult = currentResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

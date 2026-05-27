@@ -8,7 +8,6 @@ import io.r2dbc.spi.Statement;
 import net.ttddyy.dsproxy.r2dbc.core.ConnectionHolder;
 import net.ttddyy.dsproxy.r2dbc.core.ConnectionInfo;
 import net.ttddyy.dsproxy.r2dbc.core.QueryExecutionInfo;
-
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
@@ -24,42 +23,32 @@ public class JdkProxyFactory implements ProxyFactory {
 
     @Override
     public void setProxyConfig(ProxyConfig proxyConfig) {
-        this.proxyConfig = proxyConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConnectionFactory createConnectionFactory(ConnectionFactory connectionFactory) {
-        return (ConnectionFactory) Proxy.newProxyInstance(Thread.currentThread().getContextClassLoader(),
-                new Class[]{ConnectionFactory.class, ProxyObject.class},
-                new ConnectionFactoryInvocationHandler(connectionFactory, this.proxyConfig));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Connection createConnection(Connection connection, ConnectionInfo connectionInfo) {
-        return (Connection) Proxy.newProxyInstance(Thread.currentThread().getContextClassLoader(),
-                new Class[]{Connection.class, ProxyObject.class, ConnectionHolder.class},
-                new ConnectionInvocationHandler(connection, connectionInfo, this.proxyConfig));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Batch<?> createBatch(Batch<?> batch, ConnectionInfo connectionInfo) {
-        return (Batch<?>) Proxy.newProxyInstance(Thread.currentThread().getContextClassLoader(),
-                new Class[]{Batch.class, ProxyObject.class, ConnectionHolder.class},
-                new BatchInvocationHandler(batch, connectionInfo, this.proxyConfig));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Statement<?> createStatement(Statement<?> statement, String query, ConnectionInfo connectionInfo) {
-        return (Statement<?>) Proxy.newProxyInstance(Thread.currentThread().getContextClassLoader(),
-                new Class[]{Statement.class, ProxyObject.class, ConnectionHolder.class},
-                new StatementInvocationHandler(statement, query, connectionInfo, this.proxyConfig));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Result createResult(Result result, QueryExecutionInfo queryExecutionInfo) {
-        return (Result) Proxy.newProxyInstance(Thread.currentThread().getContextClassLoader(),
-                new Class[]{Result.class, ProxyObject.class, ConnectionHolder.class},
-                new ResultInvocationHandler(result, queryExecutionInfo, this.proxyConfig));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class ConnectionFactoryInvocationHandler implements InvocationHandler {
@@ -72,7 +61,7 @@ public class JdkProxyFactory implements ProxyFactory {
 
         @Override
         public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-            return delegate.invoke(proxy, method, args);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -86,7 +75,7 @@ public class JdkProxyFactory implements ProxyFactory {
 
         @Override
         public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-            return delegate.invoke(proxy, method, args);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -100,7 +89,7 @@ public class JdkProxyFactory implements ProxyFactory {
 
         @Override
         public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-            return delegate.invoke(proxy, method, args);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -114,7 +103,7 @@ public class JdkProxyFactory implements ProxyFactory {
 
         @Override
         public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-            return delegate.invoke(proxy, method, args);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -128,8 +117,7 @@ public class JdkProxyFactory implements ProxyFactory {
 
         @Override
         public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-            return delegate.invoke(proxy, method, args);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

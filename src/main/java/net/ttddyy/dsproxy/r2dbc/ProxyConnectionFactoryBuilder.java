@@ -8,7 +8,6 @@ import net.ttddyy.dsproxy.r2dbc.proxy.ProxyConfig;
 import net.ttddyy.dsproxy.r2dbc.support.LifeCycleExecutionListener;
 import net.ttddyy.dsproxy.r2dbc.support.LifeCycleListener;
 import reactor.core.publisher.Mono;
-
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -19,109 +18,62 @@ public class ProxyConnectionFactoryBuilder {
 
     private ConnectionFactory delegate;
 
-    private ProxyConfig proxyConfig = new ProxyConfig(); // default
+    // default
+    private ProxyConfig proxyConfig = new ProxyConfig();
 
     public ProxyConnectionFactoryBuilder(ConnectionFactory delegate) {
         this.delegate = delegate;
     }
 
     public static ProxyConnectionFactoryBuilder create(ConnectionFactory delegate) {
-        Objects.requireNonNull(delegate, "ConnectionFactory to delegate is required");
-        return new ProxyConnectionFactoryBuilder(delegate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ProxyConnectionFactoryBuilder create(ConnectionFactory delegate, ProxyConfig proxyConfig) {
-        return create(delegate).proxyConfig(proxyConfig);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionFactory build() {
-        return this.proxyConfig.getProxyFactory().createConnectionFactory(this.delegate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public ProxyConnectionFactoryBuilder proxyConfig(ProxyConfig proxyConfig) {
-        this.proxyConfig = proxyConfig;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProxyConnectionFactoryBuilder onMethodExecution(Consumer<Mono<MethodExecutionInfo>> consumer) {
-        this.proxyConfig.addListener(new ProxyExecutionListener() {
-            @Override
-            public void onMethodExecution(MethodExecutionInfo executionInfo) {
-                consumer.accept(Mono.just(executionInfo));
-            }
-        });
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProxyConnectionFactoryBuilder onQueryExecution(Consumer<Mono<QueryExecutionInfo>> consumer) {
-        this.proxyConfig.addListener(new ProxyExecutionListener() {
-            @Override
-            public void onQueryExecution(QueryExecutionInfo executionInfo) {
-                consumer.accept(Mono.just(executionInfo));
-            }
-        });
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProxyConnectionFactoryBuilder onBeforeMethod(Consumer<Mono<MethodExecutionInfo>> consumer) {
-        this.proxyConfig.addListener(new ProxyExecutionListener() {
-            @Override
-            public void beforeMethod(MethodExecutionInfo executionInfo) {
-                consumer.accept(Mono.just(executionInfo));
-            }
-        });
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProxyConnectionFactoryBuilder onAfterMethod(Consumer<Mono<MethodExecutionInfo>> consumer) {
-        this.proxyConfig.addListener(new ProxyExecutionListener() {
-            @Override
-            public void afterMethod(MethodExecutionInfo executionInfo) {
-                consumer.accept(Mono.just(executionInfo));
-            }
-        });
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProxyConnectionFactoryBuilder onBeforeQuery(Consumer<Mono<QueryExecutionInfo>> consumer) {
-        this.proxyConfig.addListener(new ProxyExecutionListener() {
-            @Override
-            public void beforeQuery(QueryExecutionInfo executionInfo) {
-                consumer.accept(Mono.just(executionInfo));
-            }
-        });
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProxyConnectionFactoryBuilder onAfterQuery(Consumer<Mono<QueryExecutionInfo>> consumer) {
-        this.proxyConfig.addListener(new ProxyExecutionListener() {
-            @Override
-            public void afterQuery(QueryExecutionInfo executionInfo) {
-                consumer.accept(Mono.just(executionInfo));
-            }
-        });
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProxyConnectionFactoryBuilder onEachQueryResult(Consumer<Mono<QueryExecutionInfo>> consumer) {
-        this.proxyConfig.addListener(new ProxyExecutionListener() {
-            @Override
-            public void eachQueryResult(QueryExecutionInfo executionInfo) {
-                consumer.accept(Mono.just(executionInfo));
-            }
-        });
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProxyConnectionFactoryBuilder listener(ProxyExecutionListener listener) {
-        this.proxyConfig.addListener(listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProxyConnectionFactoryBuilder listener(LifeCycleListener lifeCycleListener) {
-        this.listener(LifeCycleExecutionListener.of(lifeCycleListener));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

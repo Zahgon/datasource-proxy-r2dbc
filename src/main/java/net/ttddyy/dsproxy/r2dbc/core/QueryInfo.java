@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- *
  * @author Tadaya Tsuyukubo
  */
 public class QueryInfo {
@@ -21,15 +20,15 @@ public class QueryInfo {
     }
 
     public String getQuery() {
-        return query;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setQuery(String query) {
-        this.query = query;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // TODO: improve
     public List<Bindings> getBindingsList() {
-        return bindingsList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

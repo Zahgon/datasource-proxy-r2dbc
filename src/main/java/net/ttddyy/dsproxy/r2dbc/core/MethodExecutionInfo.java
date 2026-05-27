@@ -13,16 +13,25 @@ import java.util.Map;
 public class MethodExecutionInfo {
 
     private Object target;
+
     private Method method;
+
     private Object[] methodArgs;
+
     private Object result;
+
     private Throwable thrown;
+
     private ConnectionInfo connectionInfo;
 
     private Duration executeDuration = Duration.ZERO;
+
     private String threadName;
+
     private long threadId;
+
     private ProxyEventType proxyEventType;
+
     private Map<String, Object> customValues = new HashMap<>();
 
     /**
@@ -34,90 +43,90 @@ public class MethodExecutionInfo {
      * @param value value
      */
     public void addCustomValue(String key, Object value) {
-        this.customValues.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T getCustomValue(String key, Class<T> type) {
-        return type.cast(this.customValues.get(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getTarget() {
-        return target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTarget(Object target) {
-        this.target = target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Method getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMethod(Method method) {
-        this.method = method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object[] getMethodArgs() {
-        return methodArgs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMethodArgs(Object[] methodArgs) {
-        this.methodArgs = methodArgs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getResult() {
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResult(Object result) {
-        this.result = result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Throwable getThrown() {
-        return thrown;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setThrown(Throwable thrown) {
-        this.thrown = thrown;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionInfo getConnectionInfo() {
-        return this.connectionInfo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConnectionInfo(ConnectionInfo connectionInfo) {
-        this.connectionInfo = connectionInfo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Duration getExecuteDuration() {
-        return executeDuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecuteDuration(Duration executeDuration) {
-        this.executeDuration = executeDuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getThreadName() {
-        return threadName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setThreadName(String threadName) {
-        this.threadName = threadName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getThreadId() {
-        return threadId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setThreadId(long threadId) {
-        this.threadId = threadId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProxyEventType getProxyEventType() {
-        return proxyEventType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProxyEventType(ProxyEventType proxyEventType) {
-        this.proxyEventType = proxyEventType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

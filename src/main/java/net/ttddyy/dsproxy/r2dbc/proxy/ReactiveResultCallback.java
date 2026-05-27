@@ -6,7 +6,6 @@ import net.ttddyy.dsproxy.r2dbc.core.ProxyEventType;
 import net.ttddyy.dsproxy.r2dbc.core.QueryExecutionInfo;
 import org.reactivestreams.Publisher;
 import reactor.core.publisher.Flux;
-
 import java.lang.reflect.Method;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -18,6 +17,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class ReactiveResultCallback extends CallbackSupport {
 
     private Result result;
+
     private QueryExecutionInfo queryExecutionInfo;
 
     public ReactiveResultCallback(Result result, QueryExecutionInfo queryExecutionInfo, ProxyConfig proxyConfig) {
@@ -27,66 +27,6 @@ public class ReactiveResultCallback extends CallbackSupport {
     }
 
     public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-
-        String methodName = method.getName();
-        ConnectionInfo connectionInfo = this.queryExecutionInfo.getConnectionInfo();
-
-        if ("getTarget".equals(methodName)) {  // for ProxyObject
-            return this.result;
-        } else if ("getOriginalConnection".equals(methodName)) {  // for ConnectionHolder
-            return connectionInfo.getOriginalConnection();
-        }
-
-
-        Object invocationResult = proceedExecution(method, this.result, args, this.proxyConfig.getListeners(), connectionInfo, null, null);
-
-        if ("map".equals(methodName)) {
-
-            AtomicInteger resultCount = new AtomicInteger(0);
-
-            // add logic to call "listener#eachQueryResult()"
-            return Flux.from((Publisher<?>) invocationResult)
-                    .doOnEach(signal -> {
-
-                        boolean proceed = signal.isOnNext() || signal.isOnError();
-                        if (!proceed) {
-                            return;
-                        }
-
-                        int count = resultCount.incrementAndGet();
-
-                        if (signal.isOnNext()) {
-                            Object mappedResult = signal.get();
-
-                            this.queryExecutionInfo.setCurrentResultCount(count);
-                            this.queryExecutionInfo.setCurrentMappedResult(mappedResult);
-                            this.queryExecutionInfo.setThrowable(null);
-                        } else {
-                            // onError
-                            Throwable thrown = signal.getThrowable();
-                            this.queryExecutionInfo.setCurrentResultCount(count);
-                            this.queryExecutionInfo.setCurrentMappedResult(null);
-                            this.queryExecutionInfo.setThrowable(thrown);
-
-                        }
-
-                        this.queryExecutionInfo.setProxyEventType(ProxyEventType.EACH_QUERY_RESULT);
-
-                        String threadName = Thread.currentThread().getName();
-                        long threadId = Thread.currentThread().getId();
-                        this.queryExecutionInfo.setThreadName(threadName);
-                        this.queryExecutionInfo.setThreadId(threadId);
-
-                        // callback
-                        this.proxyConfig.getListeners().eachQueryResult(this.queryExecutionInfo);
-
-                    });
-
-        }
-
-
-        return invocationResult;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

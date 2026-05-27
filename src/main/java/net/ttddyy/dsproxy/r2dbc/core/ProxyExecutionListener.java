@@ -2,7 +2,6 @@ package net.ttddyy.dsproxy.r2dbc.core;
 
 import io.r2dbc.spi.Batch;
 import io.r2dbc.spi.Statement;
-
 import java.util.function.BiFunction;
 
 /**
@@ -23,12 +22,7 @@ public interface ProxyExecutionListener {
      * @param executionInfo query execution context
      */
     default void onMethodExecution(MethodExecutionInfo executionInfo) {
-        ProxyEventType eventType = executionInfo.getProxyEventType();
-        if (eventType == ProxyEventType.BEFORE_METHOD) {
-            beforeMethod(executionInfo);
-        } else if (eventType == ProxyEventType.AFTER_METHOD) {
-            afterMethod(executionInfo);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,12 +35,7 @@ public interface ProxyExecutionListener {
      * @param executionInfo query execution context
      */
     default void onQueryExecution(QueryExecutionInfo executionInfo) {
-        ProxyEventType eventType = executionInfo.getProxyEventType();
-        if (eventType == ProxyEventType.BEFORE_QUERY) {
-            beforeQuery(executionInfo);
-        } else if (eventType == ProxyEventType.AFTER_QUERY) {
-            afterQuery(executionInfo);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,6 +44,7 @@ public interface ProxyExecutionListener {
      * @param executionInfo method execution context
      */
     default void beforeMethod(MethodExecutionInfo executionInfo) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,6 +53,7 @@ public interface ProxyExecutionListener {
      * @param executionInfo method execution context
      */
     default void afterMethod(MethodExecutionInfo executionInfo) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,6 +67,7 @@ public interface ProxyExecutionListener {
      * @param execInfo query execution context
      */
     default void beforeQuery(QueryExecutionInfo execInfo) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,6 +81,7 @@ public interface ProxyExecutionListener {
      * @param execInfo query execution context
      */
     default void afterQuery(QueryExecutionInfo execInfo) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,6 +94,6 @@ public interface ProxyExecutionListener {
      * @param execInfo query execution context
      */
     default void eachQueryResult(QueryExecutionInfo execInfo) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

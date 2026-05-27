@@ -1,8 +1,6 @@
 package net.ttddyy.dsproxy.r2dbc.core;
 
-
 import io.r2dbc.spi.Connection;
-
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -14,51 +12,54 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class ConnectionInfo {
 
     private Connection originalConnection;
+
     private String connectionId;
+
     private AtomicBoolean isClosed = new AtomicBoolean();
+
     private AtomicInteger transactionCount = new AtomicInteger();
+
     private AtomicInteger commitCount = new AtomicInteger();
+
     private AtomicInteger rollbackCount = new AtomicInteger();
 
     // TODO: may keep transaction isolation level
-
     public Connection getOriginalConnection() {
-        return this.originalConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOriginalConnection(Connection originalConnection) {
-        this.originalConnection = originalConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getConnectionId() {
-        return this.connectionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConnectionId(String connectionId) {
-        this.connectionId = connectionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Increment transaction count.
      */
     public void incrementTransactionCount() {
-        this.transactionCount.incrementAndGet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Increment commit count.
      */
     public void incrementCommitCount() {
-        this.commitCount.incrementAndGet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Increment rollback count.
      */
     public void incrementRollbackCount() {
-        this.rollbackCount.incrementAndGet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Returns how many times {@link Connection#beginTransaction()} method is called.
@@ -66,7 +67,7 @@ public class ConnectionInfo {
      * @return num of beginTransaction() method being called
      */
     public int getTransactionCount() {
-        return this.transactionCount.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,7 +76,7 @@ public class ConnectionInfo {
      * @return num of commitTransaction method being called
      */
     public int getCommitCount() {
-        return this.commitCount.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,19 +85,18 @@ public class ConnectionInfo {
      * @return num of rollback methods being called
      */
     public int getRollbackCount() {
-        return this.rollbackCount.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      */
     public boolean isClosed() {
-        return this.isClosed.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      */
     public void setClosed(boolean closed) {
-        this.isClosed.set(closed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

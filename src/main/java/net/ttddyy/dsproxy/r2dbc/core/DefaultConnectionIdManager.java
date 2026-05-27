@@ -1,7 +1,6 @@
 package net.ttddyy.dsproxy.r2dbc.core;
 
 import io.r2dbc.spi.Connection;
-
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
@@ -17,8 +16,6 @@ public class DefaultConnectionIdManager implements ConnectionIdManager {
 
     @Override
     public String getId(Connection connection) {
-        String id = String.valueOf(this.idCounter.incrementAndGet());
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

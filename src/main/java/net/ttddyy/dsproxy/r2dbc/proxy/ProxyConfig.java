@@ -6,7 +6,6 @@ import net.ttddyy.dsproxy.r2dbc.core.DefaultConnectionIdManager;
 import net.ttddyy.dsproxy.r2dbc.core.ProxyExecutionListener;
 
 /**
- *
  * @author Tadaya Tsuyukubo
  */
 public class ProxyConfig {
@@ -24,29 +23,27 @@ public class ProxyConfig {
     //    public ProxyConfig(ProxyFactory proxyFactory) {
     //        this.proxyFactory = proxyFactory;
     //    }
-
     public ProxyFactory getProxyFactory() {
-        return proxyFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProxyFactory(ProxyFactory proxyFactory) {
-        this.proxyFactory = proxyFactory;
-        this.proxyFactory.setProxyConfig(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompositeProxyExecutionListener getListeners() {
-        return this.listeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addListener(ProxyExecutionListener listener) {
-        this.listeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionIdManager getConnectionIdManager() {
-        return connectionIdManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConnectionIdManager(ConnectionIdManager connectionIdManager) {
-        this.connectionIdManager = connectionIdManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

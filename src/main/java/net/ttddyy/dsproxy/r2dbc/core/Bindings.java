@@ -1,11 +1,9 @@
 package net.ttddyy.dsproxy.r2dbc.core;
 
 import reactor.util.annotation.NonNull;
-
 import java.util.Objects;
 import java.util.SortedSet;
 import java.util.TreeSet;
-
 import static java.util.Comparator.naturalOrder;
 
 /**
@@ -14,26 +12,29 @@ import static java.util.Comparator.naturalOrder;
 public class Bindings {
 
     private SortedSet<Binding> indexBindings = new TreeSet<>();
+
     private SortedSet<Binding> identifierBindings = new TreeSet<>();
 
     public void addIndexBinding(int index, BindingValue value) {
-        this.indexBindings.add(new IndexBinding(index, value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addIdentifierBinding(Object identifier, BindingValue value) {
-        this.identifierBindings.add(new IdentifierBinding(identifier, value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SortedSet<Binding> getIndexBindings() {
-        return indexBindings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SortedSet<Binding> getIdentifierBindings() {
-        return identifierBindings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class IndexBinding implements Binding, Comparable<IndexBinding> {
+
         private int index;
+
         private BindingValue value;
 
         public IndexBinding(int index, BindingValue value) {
@@ -43,22 +44,24 @@ public class Bindings {
 
         @Override
         public int compareTo(@NonNull IndexBinding o) {
-            return Integer.compare(this.index, o.index);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object getKey() {
-            return this.index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public BindingValue getBindingValue() {
-            return this.value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class IdentifierBinding implements Binding, Comparable<IdentifierBinding> {
+
         private Object identifier;
+
         private BindingValue value;
 
         public IdentifierBinding(Object identifier, BindingValue value) {
@@ -68,21 +71,17 @@ public class Bindings {
 
         @Override
         public int compareTo(@NonNull IdentifierBinding o) {
-            // TODO: implement
-            return Objects.compare((Comparable) this.identifier,
-                    (Comparable) o.identifier, naturalOrder());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object getKey() {
-            return this.identifier;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public BindingValue getBindingValue() {
-            return this.value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

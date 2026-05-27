@@ -11,6 +11,7 @@ import java.util.List;
  * @author Tadaya Tsuyukubo
  */
 public class CompositeProxyExecutionListener implements ProxyExecutionListener {
+
     private List<ProxyExecutionListener> listeners = new ArrayList<>();
 
     public CompositeProxyExecutionListener(ProxyExecutionListener... listeners) {
@@ -19,53 +20,51 @@ public class CompositeProxyExecutionListener implements ProxyExecutionListener {
 
     @Override
     public void onMethodExecution(MethodExecutionInfo executionInfo) {
-        this.listeners.forEach(listener -> listener.onMethodExecution(executionInfo));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onQueryExecution(QueryExecutionInfo executionInfo) {
-        this.listeners.forEach(listener -> listener.onQueryExecution(executionInfo));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeMethod(MethodExecutionInfo executionInfo) {
-        this.listeners.forEach(listener -> listener.beforeMethod(executionInfo));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterMethod(MethodExecutionInfo executionInfo) {
-        this.listeners.forEach(listener -> listener.afterMethod(executionInfo));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeQuery(QueryExecutionInfo execInfo) {
-        this.listeners.forEach(listener -> listener.beforeQuery(execInfo));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterQuery(QueryExecutionInfo execInfo) {
-        this.listeners.forEach(listener -> listener.afterQuery(execInfo));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void eachQueryResult(QueryExecutionInfo execInfo) {
-        this.listeners.forEach(listener -> listener.eachQueryResult(execInfo));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean add(ProxyExecutionListener listener) {
-        return this.listeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean addAll(Collection<ProxyExecutionListener> listeners) {
-        return this.listeners.addAll(listeners);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ProxyExecutionListener> getListeners() {
-        return this.listeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-//    public void setListeners(List<ProxyExecutionListener> listeners) {
-//        this.listeners = listeners;
-//    }
-
+    //    public void setListeners(List<ProxyExecutionListener> listeners) {
+    //        this.listeners = listeners;
+    //    }
 }

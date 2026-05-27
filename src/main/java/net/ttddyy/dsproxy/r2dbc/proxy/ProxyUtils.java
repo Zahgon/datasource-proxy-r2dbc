@@ -15,32 +15,18 @@ public class ProxyUtils {
     }
 
     public static Connection getOriginalConnection(Connection connection) {
-        if (connection instanceof ProxyObject) {
-            return (Connection) ((ProxyObject) connection).getTarget();
-        }
-        return connection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Connection getOriginalConnection(Batch<?> batch) {
-        if (batch instanceof ConnectionHolder) {
-            return ((ConnectionHolder) batch).getOriginalConnection();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Connection getOriginalConnection(Statement<?> statement) {
-        if (statement instanceof ConnectionHolder) {
-            return ((ConnectionHolder) statement).getOriginalConnection();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Connection getOriginalConnection(Result result) {
-        if (result instanceof ConnectionHolder) {
-            return ((ConnectionHolder) result).getOriginalConnection();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }
